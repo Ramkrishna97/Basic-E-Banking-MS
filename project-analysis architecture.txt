@@ -1,0 +1,55 @@
+[       BANKING APP         ]
+******************************************************************************************
+Features :
+
+
+1. create account , withdraw money, deposit money , check balance , transaction request .
+
+2. create account : create account types like ( savings , current/business , investment/demat ).  savings account is 0 bal, current acc requires Buisness Validation . demat account ( check for Investment validation )
+
+
+3. credit : on withdrawal request check for available balance , pending  , security of who's asking for withdrawal. for high amount , have secured checks.
+
+4. Debit : 3give option to deposit money . Other orgs/persons should be able to debit as well.
+
+5. Investment validation : checks for CIBIL score , user's records , past investment records / account history etc. checks validation for investments
+
+6. Buisness Validation : to create acc, need to have some balance maintained for sometime.
+
+7. Investments types : invest in MF  ,FD , RD , stocks . show available options , possible outcomes.
+
+8. Loans : checks for ' loan validation '
+[
+ as past records of loans, if they were timely closed , available maintained balance in account , tenure of existing accounts , cibil score . 					As per loan types the limits changes. like home loan, student loan , personal loan , medical loans etc. requires different criteria for different types and requested amount fo loans.
+]
+
+
+##################################################################################################
+[       Entity      ]
+
+Customer : Have customer details like -- name , address , email , DoB  ,phone number.
+Account : Has -- account no , customerId , balance , account type , account status , creation time , ....
+Transaction : accId , customerId , transactionType(E) , tr amount , balance(after) , Transaction status (E) , date , description ,
+
+
+##################################################################################################
+
+
+##################################################################################################
+
+
+##################################################################################################
+
+
+##################################################################################################
+
+
+##################################################################################################
+
+
+
+##################################################################################################
+
+
+
+##################################################################################################
