@@ -1,0 +1,86 @@
+[
+  {
+    "endpoint": "POST /loans",
+    "name": "apply-home-loan",
+    "description": "Home loan application (limit: 2Cr, rate: 8.5%)",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "loanType": "HOME",
+      "requestedAmount": 15000000.00,
+      "tenureMonths": 240,
+      "cibilScore": 780
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "name": "apply-student-loan",
+    "description": "Student loan application (limit: 20L, rate: 7%)",
+    "payload": {
+      "customerId": 1002,
+      "accountId": 2,
+      "loanType": "STUDENT",
+      "requestedAmount": 1500000.00,
+      "tenureMonths": 120,
+      "cibilScore": 650
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "name": "apply-personal-loan",
+    "description": "Personal loan application (limit: 5L, rate: 12%)",
+    "payload": {
+      "customerId": 1003,
+      "accountId": 3,
+      "loanType": "PERSONAL",
+      "requestedAmount": 400000.00,
+      "tenureMonths": 36,
+      "cibilScore": 720
+    }
+  },
+  {
+    "endpoint": "POST /loans",
+    "name": "apply-medical-loan",
+    "description": "Medical loan application (limit: 10L, rate: 9.5%)",
+    "payload": {
+      "customerId": 1004,
+      "accountId": 4,
+      "loanType": "MEDICAL",
+      "requestedAmount": 800000.00,
+      "tenureMonths": 60,
+      "cibilScore": 680
+    }
+  },
+  {
+    "endpoint": "GET /loans/customer/{customerId}",
+    "name": "get-loans-by-customer",
+    "description": "List all loans for a customer",
+    "pathParams": {
+      "customerId": 1001
+    }
+  },
+  {
+    "endpoint": "GET /loans/{loanId}",
+    "name": "get-loan-by-id",
+    "description": "Get loan details by loan ID",
+    "pathParams": {
+      "loanId": 1
+    }
+  },
+  {
+    "endpoint": "DELETE /loans/{loanId}/close",
+    "name": "close-loan",
+    "description": "Close an existing loan",
+    "pathParams": {
+      "loanId": 1
+    }
+  },
+  {
+    "endpoint": "GET /loans/limits/{loanType}",
+    "name": "get-loan-limits",
+    "description": "Get max limit and interest rate for a loan type",
+    "pathParams": {
+      "loanType": "HOME"
+    }
+  }
+]

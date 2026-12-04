@@ -1,0 +1,86 @@
+[
+  {
+    "endpoint": "POST /transactions/withdraw",
+    "name": "withdraw-normal",
+    "description": "Normal withdrawal below high-amount threshold",
+    "payload": {
+      "accountId": 1,
+      "customerId": 1001,
+      "amount": 500.00,
+      "description": "ATM withdrawal",
+      "sourceAccountNumber": "ACC-1001-001"
+    }
+  },
+  {
+    "endpoint": "POST /transactions/withdraw",
+    "name": "withdraw-high-amount",
+    "description": "High amount withdrawal (>100,000) triggers security review",
+    "payload": {
+      "accountId": 1,
+      "customerId": 1001,
+      "amount": 150000.00,
+      "description": "High value withdrawal",
+      "sourceAccountNumber": "ACC-1001-001"
+    }
+  },
+  {
+    "endpoint": "POST /transactions/deposit",
+    "name": "deposit-self",
+    "description": "Self deposit into own account",
+    "payload": {
+      "accountId": 1,
+      "amount": 2000.00,
+      "description": "Cash deposit",
+      "sourceAccountNumber": "ACC-1001-001",
+      "sourceCustomerName": "John Doe",
+      "sourceOrganization": "Self"
+    }
+  },
+  {
+    "endpoint": "POST /transactions/deposit",
+    "name": "deposit-third-party",
+    "description": "Third-party deposit from another person/organization",
+    "payload": {
+      "accountId": 2,
+      "amount": 5000.00,
+      "description": "Third party deposit",
+      "sourceAccountNumber": "ACC-9999-001",
+      "sourceCustomerName": "Jane Smith",
+      "sourceOrganization": "ABC Corp"
+    }
+  },
+  {
+    "endpoint": "GET /transactions/account/{accountId}",
+    "name": "get-transactions-by-account",
+    "description": "List all transactions for an account",
+    "pathParams": {
+      "accountId": 1
+    }
+  },
+  {
+    "endpoint": "GET /transactions/customer/{customerId}",
+    "name": "get-transactions-by-customer",
+    "description": "List all transactions for a customer",
+    "pathParams": {
+      "customerId": 1001
+    }
+  },
+  {
+    "endpoint": "GET /transactions/balance/{accountId}",
+    "name": "get-available-balance",
+    "description": "Check available balance for an account",
+    "pathParams": {
+      "accountId": 1
+    }
+  },
+  {
+    "endpoint": "GET /transactions/validate",
+    "name": "validate-withdraw",
+    "description": "Validate if withdrawal amount is allowed",
+    "queryParams": {
+      "accountId": 1,
+      "customerId": 1001,
+      "amount": 500.00
+    }
+  }
+]

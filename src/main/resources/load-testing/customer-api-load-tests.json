@@ -1,0 +1,47 @@
+[
+  {
+    "endpoint": "PUT /customers/{id}",
+    "name": "update-customer",
+    "description": "Update customer details (partial update - null fields are preserved)",
+    "payload": {
+      "id": 1,
+      "customerName": "John Doe Updated",
+      "customerEmail": "john.updated@example.com",
+      "customeraddress": "123 New Street, City",
+      "dob": "1990-01-15",
+      "phoneNumber": 9876543210
+    }
+  },
+  {
+    "endpoint": "POST /customers",
+    "name": "create-customer",
+    "description": "Create a new customer",
+    "payload": {
+      "customerName": "Jane Smith",
+      "customerEmail": "jane.smith@example.com",
+      "customeraddress": "456 Main Street, Town",
+      "dob": "1985-05-20",
+      "phoneNumber": 8765432109
+    }
+  },
+  {
+    "endpoint": "GET /customers",
+    "name": "get-all-customers",
+    "description": "List all customers",
+    "pathParams": {}
+  },
+  {
+    "endpoint": "DELETE /customers/{id}",
+    "name": "delete-customer-by-id",
+    "description": "Delete a customer by ID",
+    "pathParams": {
+      "id": 1
+    }
+  },
+  {
+    "endpoint": "DELETE /customers",
+    "name": "delete-all-customers",
+    "description": "Delete all customers",
+    "pathParams": {}
+  }
+]

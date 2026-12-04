@@ -1,0 +1,68 @@
+[
+  {
+    "endpoint": "POST /accounts",
+    "name": "create-savings-account",
+    "description": "Create savings account with zero initial balance",
+    "payload": {
+      "customerId": 1001,
+      "accountType": "SAVINGS",
+      "initialDeposit": 0.00
+    }
+  },
+  {
+    "endpoint": "POST /accounts",
+    "name": "create-current-account",
+    "description": "Create current account requiring business validation",
+    "payload": {
+      "customerId": 1002,
+      "accountType": "CURRENT",
+      "initialDeposit": 5000.00,
+      "businessRegistrationNumber": "BIZ-REG-2024-001",
+      "cibilScore": 720
+    }
+  },
+  {
+    "endpoint": "POST /accounts",
+    "name": "create-investment-account",
+    "description": "Create investment/demat account requiring investment validation",
+    "payload": {
+      "customerId": 1003,
+      "accountType": "INVESTMENT",
+      "initialDeposit": 10000.00,
+      "cibilScore": 750
+    }
+  },
+  {
+    "endpoint": "GET /accounts/{id}",
+    "name": "get-account-by-id",
+    "description": "Retrieve account details by account ID",
+    "pathParams": {
+      "id": 1
+    }
+  },
+  {
+    "endpoint": "GET /accounts/customer/{customerId}",
+    "name": "get-accounts-by-customer",
+    "description": "List all accounts for a customer",
+    "pathParams": {
+      "customerId": 1001
+    }
+  },
+  {
+    "endpoint": "GET /accounts/customer/{customerId}/type/{accountType}",
+    "name": "get-account-by-type",
+    "description": "Get customer account by account type",
+    "pathParams": {
+      "customerId": 1001,
+      "accountType": "SAVINGS"
+    }
+  },
+  {
+    "endpoint": "GET /accounts/{id}/balance",
+    "name": "get-account-balance",
+    "description": "Check available balance for an account",
+    "pathParams": {
+      "id": 1
+    }
+  }
+]

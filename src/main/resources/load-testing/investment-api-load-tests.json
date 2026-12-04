@@ -1,0 +1,64 @@
+[
+  {
+    "endpoint": "POST /investments",
+    "name": "invest-mf",
+    "description": "Mutual Fund investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "MF",
+      "amount": 50000.00,
+      "tenureMonths": 12
+    }
+  },
+  {
+    "endpoint": "POST /investments",
+    "name": "invest-fd",
+    "description": "Fixed Deposit investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "FD",
+      "amount": 100000.00,
+      "tenureMonths": 24
+    }
+  },
+  {
+    "endpoint": "POST /investments",
+    "name": "invest-rd",
+    "description": "Recurring Deposit investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "RD",
+      "amount": 5000.00,
+      "tenureMonths": 36
+    }
+  },
+  {
+    "endpoint": "POST /investments",
+    "name": "invest-stocks",
+    "description": "Stocks investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "STOCKS",
+      "amount": 75000.00,
+      "tenureMonths": 12
+    }
+  },
+  {
+    "endpoint": "GET /investments/customer/{customerId}",
+    "name": "get-investments-by-customer",
+    "description": "List all investments for a customer",
+    "pathParams": {
+      "customerId": 1001
+    }
+  },
+  {
+    "endpoint": "GET /investments/options",
+    "name": "get-investment-options",
+    "description": "Show available investment options with expected returns",
+    "pathParams": {}
+  }
+]
