@@ -1,0 +1,215 @@
+[
+  {
+    "id": 1,
+    "category": "account",
+    "endpoint": "POST /accounts",
+    "name": "savings-account",
+    "description": "Create savings account with zero initial balance",
+    "payload": {
+      "customerId": 1001,
+      "accountType": "SAVINGS",
+      "initialDeposit": 0.00
+    }
+  },
+  {
+    "id": 2,
+    "category": "account",
+    "endpoint": "POST /accounts",
+    "name": "current-account",
+    "description": "Create current account requiring business validation",
+    "payload": {
+      "customerId": 1002,
+      "accountType": "CURRENT",
+      "initialDeposit": 5000.00,
+      "businessRegistrationNumber": "BIZ-REG-2024-001",
+      "cibilScore": 720
+    }
+  },
+  {
+    "id": 3,
+    "category": "account",
+    "endpoint": "POST /accounts",
+    "name": "investment-account",
+    "description": "Create investment/demat account requiring investment validation",
+    "payload": {
+      "customerId": 1003,
+      "accountType": "INVESTMENT",
+      "initialDeposit": 10000.00,
+      "cibilScore": 750
+    }
+  },
+  {
+    "id": 4,
+    "category": "transaction",
+    "endpoint": "POST /transactions/withdraw",
+    "name": "withdraw-normal",
+    "description": "Normal withdrawal below high-amount threshold",
+    "payload": {
+      "accountId": 1,
+      "customerId": 1001,
+      "amount": 500.00,
+      "description": "ATM withdrawal",
+      "sourceAccountNumber": "ACC-1001-001"
+    }
+  },
+  {
+    "id": 5,
+    "category": "transaction",
+    "endpoint": "POST /transactions/withdraw",
+    "name": "withdraw-high-amount",
+    "description": "High amount withdrawal (>100,000) triggers security review",
+    "payload": {
+      "accountId": 1,
+      "customerId": 1001,
+      "amount": 150000.00,
+      "description": "High value withdrawal",
+      "sourceAccountNumber": "ACC-1001-001"
+    }
+  },
+  {
+    "id": 6,
+    "category": "transaction",
+    "endpoint": "POST /transactions/deposit",
+    "name": "deposit-self",
+    "description": "Self deposit into own account",
+    "payload": {
+      "accountId": 1,
+      "amount": 2000.00,
+      "description": "Cash deposit",
+      "sourceAccountNumber": "ACC-1001-001",
+      "sourceCustomerName": "John Doe",
+      "sourceOrganization": "Self"
+    }
+  },
+  {
+    "id": 7,
+    "category": "transaction",
+    "endpoint": "POST /transactions/deposit",
+    "name": "deposit-third-party",
+    "description": "Third-party deposit from another person/organization",
+    "payload": {
+      "accountId": 2,
+      "amount": 5000.00,
+      "description": "Third party deposit",
+      "sourceAccountNumber": "ACC-9999-001",
+      "sourceCustomerName": "Jane Smith",
+      "sourceOrganization": "ABC Corp"
+    }
+  },
+  {
+    "id": 8,
+    "category": "investment",
+    "endpoint": "POST /investments",
+    "name": "mf-investment",
+    "description": "Mutual Fund investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "MF",
+      "amount": 50000.00,
+      "tenureMonths": 12
+    }
+  },
+  {
+    "id": 9,
+    "category": "investment",
+    "endpoint": "POST /investments",
+    "name": "fd-investment",
+    "description": "Fixed Deposit investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "FD",
+      "amount": 100000.00,
+      "tenureMonths": 24
+    }
+  },
+  {
+    "id": 10,
+    "category": "investment",
+    "endpoint": "POST /investments",
+    "name": "rd-investment",
+    "description": "Recurring Deposit investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "RD",
+      "amount": 5000.00,
+      "tenureMonths": 36
+    }
+  },
+  {
+    "id": 11,
+    "category": "investment",
+    "endpoint": "POST /investments",
+    "name": "stocks-investment",
+    "description": "Stocks investment",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "investmentType": "STOCKS",
+      "amount": 75000.00,
+      "tenureMonths": 12
+    }
+  },
+  {
+    "id": 12,
+    "category": "loan",
+    "endpoint": "POST /loans",
+    "name": "home-loan",
+    "description": "Home loan (limit: 2Cr, rate: 8.5%)",
+    "payload": {
+      "customerId": 1001,
+      "accountId": 1,
+      "loanType": "HOME",
+      "requestedAmount": 15000000.00,
+      "tenureMonths": 240,
+      "cibilScore": 780
+    }
+  },
+  {
+    "id": 13,
+    "category": "loan",
+    "endpoint": "POST /loans",
+    "name": "student-loan",
+    "description": "Student loan (limit: 20L, rate: 7%)",
+    "payload": {
+      "customerId": 1002,
+      "accountId": 2,
+      "loanType": "STUDENT",
+      "requestedAmount": 1500000.00,
+      "tenureMonths": 120,
+      "cibilScore": 650
+    }
+  },
+  {
+    "id": 14,
+    "category": "loan",
+    "endpoint": "POST /loans",
+    "name": "personal-loan",
+    "description": "Personal loan (limit: 5L, rate: 12%)",
+    "payload": {
+      "customerId": 1003,
+      "accountId": 3,
+      "loanType": "PERSONAL",
+      "requestedAmount": 400000.00,
+      "tenureMonths": 36,
+      "cibilScore": 720
+    }
+  },
+  {
+    "id": 15,
+    "category": "loan",
+    "endpoint": "POST /loans",
+    "name": "medical-loan",
+    "description": "Medical loan (limit: 10L, rate: 9.5%)",
+    "payload": {
+      "customerId": 1004,
+      "accountId": 4,
+      "loanType": "MEDICAL",
+      "requestedAmount": 800000.00,
+      "tenureMonths": 60,
+      "cibilScore": 680
+    }
+  }
+]
