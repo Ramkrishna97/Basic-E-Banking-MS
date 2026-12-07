@@ -1,0 +1,69 @@
+Here is a structured blueprint for your Java + Spring Boot e-banking application covering core features, domain entities, service layers, and key methods based on your requirements.
+
+---
+
+## 1. Core Features
+
+* **Account Management:** Open `SAVINGS` (zero initial balance), `CURRENT` (requires business validation), or `DEMAT` (requires investment validation) accounts; view account details and check balances.
+* **Transactions & Funds Flow:** Handle deposits, withdrawals, peer-to-peer or third-party debits/transfers, and transaction requests with audit trails.
+* **Withdrawal Security & Hold Checks:** Verify available balance versus pending holds, validate caller identity/session security, and trigger step-up checks (such as OTP, risk scoring, or manual approval) for high-value withdrawals.
+* **Business Eligibility Validation:** Verify minimum maintained balance over a required duration before activating a current/business account.
+* **Investment Validation & Portfolio:** Check CIBIL, user records, and account/investment history before enabling demat or investment actions; support Mutual Funds (`MF`), Fixed Deposits (`FD`), Recurring Deposits (`RD`), and Stocks with available options and projected/possible outcomes.
+* **Loan Eligibility & Origination:** Evaluate loan applications by loan type (`HOME`, `STUDENT`, `PERSONAL`, `MEDICAL`) and requested amount using past loan closure history, maintained balance, account tenure, and CIBIL score.
+
+---
+
+## 2. Core Entities (JPA / Domain Model)
+
+* **`User`:** `id`, `fullName`, `email`, `phone`, `kycStatus`, `cibilScore`, `createdAt`
+* **`Account`:** `id`, `accountNumber`, `user` (Many-to-One), `accountType` (`SAVINGS`, `CURRENT`, `DEMAT`), `status` (`PENDING_VALIDATION`, `ACTIVE`, `FROZEN`, `CLOSED`), `balance` (`BigDecimal`), `lockedAmount` (`BigDecimal` for pending holds), `openedAt`
+* **`BusinessProfile`:** `id`, `account` (One-to-One), `businessName`, `registrationNumber`, `minRequiredBalance`, `requiredTenureDays`, `validationStatus`
+* **`Transaction`:** `id`, `referenceId`, `sourceAccount` (nullable for external credit/deposit), `destinationAccount` (nullable for external debit/withdrawal), `amount` (`BigDecimal`), `direction` (`CREDIT`, `DEBIT`), `channel` (`SELF`, `THIRD_PARTY`, `SYSTEM`), `status` (`PENDING`, `COMPLETED`, `FAILED`, `FLAGGED`), `requiresStepUpAuth`, `createdAt`
+* **`InvestmentProduct`:** `id`, `type` (`MF`, `FD`, `RD`, `STOCK`), `code`, `name`, `interestOrExpectedReturnRate`, `tenureMonths`, `riskLevel`, `minAmount`
+* **`InvestmentHolding`:** `id`, `user` (Many-to-One), `dematOrFundingAccount` (Many-to-One), `product` (Many-to-One), `investedAmount`, `unitsOrPrincipal`, `maturityOrCurrentValue`, `status`
+* **`LoanApplication`:** `id`, `user` (Many-to-One), `linkedAccount` (Many-to-One), `loanType` (`HOME`, `STUDENT`, `PERSONAL`, `MEDICAL`), `requestedAmount`, `approvedLimit`, `interestRate`, `tenureMonths`, `status` (`APPROVED`, `REJECTED`, `UNDER_REVIEW`), `createdAt`
+* **`LoanHistoryRecord`:** `id`, `user` (Many-to-One), `loanType`, `principalAmount`, `closedOnTime`, `closedDate`
+
+---
+
+## 3. Services & Key Methods
+
+### `AccountService`
+
+* `createSavingsAccount(Long userId)` — Creates a `SAVINGS` account initialized with `0.00` balance.
+* `createCurrentAccount(Long userId, BusinessEligibilityRequest request)` — Runs `BusinessValidationService` before activating a `CURRENT` account.
+* `createDematAccount(Long userId)` — Runs `InvestmentValidationService` before activating a `DEMAT` account.
+* `getBalance(String accountNumber)` — Returns available balance (`balance - lockedAmount`) and total ledger balance.
+* `getAccountSummary(String accountNumber)` — Fetches account metadata, status, and recent activity.
+
+### `TransactionService`
+
+* `deposit(DepositRequest request)` — Credits funds to a target account (self or external payer) and records a `COMPLETED` credit transaction.
+* `withdraw(WithdrawalRequest request)` — Checks caller identity/security, verifies available balance after pending holds, enforces high-value security checks, and debits funds.
+* `debitFromExternal(ExternalDebitRequest request)` — Authorizes and executes a debit initiated by another person or organization (e.g., mandate/transfer/bill debit) after balance and permission checks.
+* `submitTransactionRequest(TransactionRequestDto request)` — Creates or processes a pending/scheduled transaction request and returns tracking status.
+
+### `BusinessValidationService`
+
+* `validateBusinessAccountEligibility(Long userId, BusinessEligibilityRequest request)` — Checks whether the user has maintained at least `minRequiredBalance` across qualifying history for the required number of days.
+* `calculateAverageMaintainedBalance(Long userId, int days)` — Computes historical daily/periodic balance averages from transaction/balance records.
+
+### `InvestmentValidationService` & `InvestmentService`
+
+* `validateInvestmentEligibility(Long userId, InvestmentType type, BigDecimal amount)` — Evaluates `cibilScore`, KYC/user standing, account tenure, and past investment/account history.
+* `getAvailableOptions(InvestmentType type)` — Lists offerings for `MF`, `FD`, `RD`, or `STOCK`.
+* `simulateOutcomes(InvestmentType type, BigDecimal amount, int tenureMonths)` — Computes conservative, base, and optimistic/maturity projections based on product rate/risk profile.
+* `placeInvestment(Long userId, InvestmentOrderRequest request)` — Runs `validateInvestmentEligibility(...)`, debits/locks funds, and creates an `InvestmentHolding`.
+
+### `LoanValidationService` & `LoanService`
+
+* `evaluateLoanEligibility(Long userId, LoanType loanType, BigDecimal requestedAmount)` — Checks `cibilScore`, past `LoanHistoryRecord` entries (`closedOnTime`), maintained account balance, and account tenure against rules specific to `HOME`, `STUDENT`, `PERSONAL`, or `MEDICAL` loans and the requested amount.
+* `calculateMaxEligibleAmount(Long userId, LoanType loanType)` — Determines the upper borrowing limit for the given loan category.
+* `applyForLoan(Long userId, LoanApplicationRequest request)` — Executes `evaluateLoanEligibility(...)` and persists a `LoanApplication` with decision reasons.
+
+---
+
+## Recommended Next Steps in Spring Boot
+
+* **Concurrency & Consistency:** Wrap balance mutations in `@Transactional` methods with pessimistic locking (`@Lock(LockModeType.PESSIMISTIC_WRITE)`) or optimistic `@Version` on `Account` to prevent double-spend race conditions on concurrent withdrawals and debits.
+* **Rule Externalization:** Store per-loan-type thresholds (minimum CIBIL, minimum account tenure in months, minimum maintained balance, max amount) in configuration properties or a database rule table rather than hardcoding `if/else` chains inside `LoanValidationService`.
