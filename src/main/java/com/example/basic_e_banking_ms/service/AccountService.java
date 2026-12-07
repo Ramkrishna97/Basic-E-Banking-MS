@@ -12,11 +12,17 @@ import java.util.Optional;
 public class AccountService {
     @Autowired
     private AccountRepository repository;
-    public void createAccount(){}
+    public void createAccount(Account acc){
+        repository.save(acc);
+    }
+
     public List<Account> showAccounts(){
         return repository.findAll();
     }
     public Optional<Account> showAccount(long id){
         return repository.findById(id);
+    }
+    public void deleteAll(){
+        repository.deleteAll();
     }
 }
