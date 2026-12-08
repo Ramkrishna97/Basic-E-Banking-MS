@@ -16,9 +16,6 @@ public class CustomerService {
         this.repo = repo;
     }
 
-    public void createCustomer(Customer customer){
-        repo.save(customer);
-    }
     public List<Customer> showAllCustomers(){
         return repo.findAll();
     }
