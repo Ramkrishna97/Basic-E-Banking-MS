@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,6 +19,9 @@ public class AccountService {
     private AccountRepository repository;
 
     public void saveAccount(Account acc){
+        if (acc.getCreatedAt() == null) {
+            acc.setCreatedAt(LocalDateTime.now());
+        }
         repository.save(acc);
     }
 
