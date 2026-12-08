@@ -27,7 +27,7 @@ public class Customer {
     @JsonDeserialize(using = CustomDateDeserializer.class)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private LocalDate dob;
-    private Integer phoneNumber;
+    private Long phoneNumber;
     public Customer() {
     }
 }
