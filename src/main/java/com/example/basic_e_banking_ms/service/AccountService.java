@@ -12,7 +12,8 @@ import java.util.Optional;
 public class AccountService {
     @Autowired
     private AccountRepository repository;
-    public void createAccount(Account acc){
+
+    public void saveAccount(Account acc){
         repository.save(acc);
     }
 
