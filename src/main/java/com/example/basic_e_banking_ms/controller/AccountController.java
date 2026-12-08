@@ -13,8 +13,8 @@ public class AccountController {
     private AccountService accountService;
     
     @PostMapping("save")
-    public void saveAccount(@RequestBody Account account, @RequestParam(required = false) Integer customerId){
-        accountService.saveAccount(account, customerId);
+    public void saveAccount(@RequestBody Account account){
+        accountService.saveAccount(account, null);
     }
     @PutMapping("update/{id}")
     public Account updateAccount(@PathVariable long id, @RequestBody Account account, @RequestParam(required = false) Integer customerId){
