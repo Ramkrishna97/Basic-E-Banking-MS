@@ -27,7 +27,10 @@ public class AccountService {
         if (acc.getCreatedAt() == null) {
             acc.setCreatedAt(LocalDateTime.now());
         }
-        if (customerId != null) {
+        if (acc.getCustomer() != null) {
+            Customer customer = customerRepository.save(acc.getCustomer());
+            acc.setCustomer(customer);
+        } else if (customerId != null) {
             Customer customer = customerRepository.findById(customerId)
                     .orElseThrow(() -> new RuntimeException("Customer not found with ID: " + customerId));
             acc.setCustomer(customer);
