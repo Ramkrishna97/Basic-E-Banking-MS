@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Data
-@RequiredArgsConstructor
+@Builder
 public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -36,4 +36,5 @@ public class Account {
     public BigDecimal getAvailableBalance() {
         return balance;
     }
+    public Account(){}
 }
