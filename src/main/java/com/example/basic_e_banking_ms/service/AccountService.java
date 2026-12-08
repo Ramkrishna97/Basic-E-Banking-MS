@@ -1,7 +1,9 @@
 package com.example.basic_e_banking_ms.service;
 
 import com.example.basic_e_banking_ms.entity.Account;
+import com.example.basic_e_banking_ms.entity.Customer;
 import com.example.basic_e_banking_ms.repository.AccountRepository;
+import com.example.basic_e_banking_ms.repository.CustomerRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,9 +20,17 @@ public class AccountService {
     @Autowired
     private AccountRepository repository;
 
-    public void saveAccount(Account acc){
+    @Autowired
+    private CustomerRepository customerRepository;
+
+    public void saveAccount(Account acc, Integer customerId){
         if (acc.getCreatedAt() == null) {
             acc.setCreatedAt(LocalDateTime.now());
+        }
+        if (customerId != null) {
+            Customer customer = customerRepository.findById(customerId)
+                    .orElseThrow(() -> new RuntimeException("Customer not found with ID: " + customerId));
+            acc.setCustomer(customer);
         }
         repository.save(acc);
     }
@@ -35,7 +45,7 @@ public class AccountService {
         repository.deleteAll();
     }
 
-    public Account updateAccount(long id, Account acc){
+    public Account updateAccount(long id, Account acc, Integer customerId){
         try {
             Optional<Account> existingAccount = repository.findById(id);
             if (existingAccount.isPresent()) {
@@ -47,6 +57,9 @@ public class AccountService {
                         .balance(acc.getBalance())
                         .status(acc.getStatus())
                         .createdAt(existing.getCreatedAt())
+                        .customer(customerId != null ? customerRepository.findById(customerId)
+                                .orElseThrow(() -> new RuntimeException("Customer not found with ID: " + customerId))
+                                : existing.getCustomer())
                         .build();
                 return repository.save(updated);
             } else {

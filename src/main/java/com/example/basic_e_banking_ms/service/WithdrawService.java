@@ -32,8 +32,6 @@ public class WithdrawService {
 
     public boolean checkEligibility(Account requestedAcc , double amount){
         if(amount>0){
-            StringBuilder reason = new StringBuilder("Reason for failing the eligibility - ");
-//            Account requestedAcc = account.get();
             String accNumber=requestedAcc.getAccountNumber();
             AccountType accType=requestedAcc.getAccountType();
             AccountStatus status= requestedAcc.getStatus();
@@ -42,8 +40,8 @@ public class WithdrawService {
             boolean a= accType!=AccountType.DEMAT?true:false;
             boolean b=status==AccountStatus.ACTIVE?true:false;
             boolean blc = avblBalance> amount ?true:false;
-            log.info("Found eligibility data as - Acc type : {} , Acc status : {} , avbl balance : {} , requested amount : {}",
-                    accType , status , avblBalance , amount);
+            log.info("Found eligibility data as - Acc type : {} , Acc status : {} , avbl balance : {} , requested amount : {} , for account no- {} .",
+                    accType , status , avblBalance , amount , accNumber);
             log.warn (" all condition must be true , otherwise not eligible - {} + {} + {}", a , b , blc);
             return a&&b&&blc;
         }

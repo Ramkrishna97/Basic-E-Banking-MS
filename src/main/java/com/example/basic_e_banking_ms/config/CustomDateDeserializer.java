@@ -15,11 +15,12 @@ import java.util.List;
  * Jackson deserializer that accepts a {@link LocalDate} (e.g. date of birth) in multiple input formats.
  *
  * Supported formats:
- *   dd/MM/yyyy, dd-MM-yyyy, dd/MM/yy, dd-MM-yy
+ *   yyyy-MM-dd, dd/MM/yyyy, dd-MM-yyyy, dd/MM/yy, dd-MM-yy
  */
 public class CustomDateDeserializer extends StdDeserializer<LocalDate> {
 
     private static final List<DateTimeFormatter> FORMATTERS = Arrays.asList(
+            DateTimeFormatter.ISO_LOCAL_DATE,
             DateTimeFormatter.ofPattern("dd/MM/yyyy"),
             DateTimeFormatter.ofPattern("dd-MM-yyyy"),
             DateTimeFormatter.ofPattern("dd/MM/yy"),
@@ -51,7 +52,7 @@ public class CustomDateDeserializer extends StdDeserializer<LocalDate> {
         }
 
         ctxt.handleWeirdStringValue(LocalDate.class, trimmed,
-                "Invalid date format '%s'. Supported formats: dd/MM/yyyy, dd-MM-yyyy, dd/MM/yy, dd-MM-yy",
+                "Invalid date format '%s'. Supported formats: yyyy-MM-dd, dd/MM/yyyy, dd-MM-yyyy, dd/MM/yy, dd-MM-yy",
                 trimmed);
         return null; // unreachable: handleWeirdStringValue always throws
     }
