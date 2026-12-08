@@ -25,12 +25,6 @@ public class CustomerController {
         return ResponseEntity.ok(updated);
     }
 
-    @PostMapping("/save")
-    public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer) {
-        customerService.createCustomer(customer);
-        return ResponseEntity.ok(customer);
-    }
-
     @GetMapping("/all")
     public ResponseEntity<List<Customer>> showAllCustomers() {
         return ResponseEntity.ok(customerService.showAllCustomers());
