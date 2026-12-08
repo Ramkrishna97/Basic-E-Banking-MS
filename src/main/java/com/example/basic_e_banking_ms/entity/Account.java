@@ -23,8 +23,7 @@ public class Account {
     @Column(nullable = false)
     private AccountType accountType;
 
-    @Column(nullable = false, precision = 19, scale = 2)
-    private BigDecimal balance;
+    private double balance;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -33,8 +32,5 @@ public class Account {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    public BigDecimal getAvailableBalance() {
-        return balance;
-    }
     public Account(){}
 }
