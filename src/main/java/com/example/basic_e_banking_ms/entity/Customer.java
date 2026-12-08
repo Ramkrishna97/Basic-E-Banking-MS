@@ -4,16 +4,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
 @Data
 @Builder
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class Customer {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -21,6 +22,8 @@ public class Customer {
     private String customerName;
     private String customerEmail;
     private String customeraddress;
-    private Date dob;
+    private LocalDate dob;
     private Integer phoneNumber;
+    public Customer() {
+    }
 }

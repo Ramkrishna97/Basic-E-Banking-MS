@@ -3,16 +3,13 @@ package com.example.basic_e_banking_ms.entity;
 import com.example.basic_e_banking_ms.entity.enums.AccountStatus;
 import com.example.basic_e_banking_ms.entity.enums.AccountType;
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Data
-@Builder
 @RequiredArgsConstructor
 public class Account {
     @Id
@@ -39,5 +36,4 @@ public class Account {
     public BigDecimal getAvailableBalance() {
         return balance;
     }
-
 }
