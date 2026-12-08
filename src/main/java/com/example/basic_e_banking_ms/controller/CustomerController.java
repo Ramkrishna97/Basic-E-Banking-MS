@@ -25,13 +25,13 @@ public class CustomerController {
         return ResponseEntity.ok(updated);
     }
 
-    @PostMapping
+    @PostMapping("/save")
     public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer) {
         customerService.createCustomer(customer);
         return ResponseEntity.ok(customer);
     }
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<List<Customer>> showAllCustomers() {
         return ResponseEntity.ok(customerService.showAllCustomers());
     }
@@ -42,7 +42,7 @@ public class CustomerController {
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping
+    @DeleteMapping("/deleteAll")
     public ResponseEntity<Void> deleteAllCustomers() {
         customerService.deleteAllCustomers();
         return ResponseEntity.noContent().build();
