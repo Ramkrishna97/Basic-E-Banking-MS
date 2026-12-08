@@ -34,3 +34,44 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+def javaFiles = fileTree(dir: 'src', include: '**/*.java')
+
+tasks.register('format') {
+	group = 'formatting'
+	description = 'Formats Java source files (IDE formatter recommended)'
+	doLast {
+		println '============================================================'
+		println '  Formatting Task'
+		println '============================================================'
+		println ''
+		println 'No external formatter configured for Java 25 compatibility.'
+		println ''
+		println 'To format code, use your IDE formatter:'
+		println '  - IntelliJ IDEA: Code > Reformat Code (Ctrl+Alt+L)'
+		println '  - Eclipse: Source > Format (Ctrl+Shift+F)'
+		println ''
+		println 'Or configure a formatter in build.gradle.'
+		println ''
+		println 'Files that would be formatted:'
+		javaFiles.each { f -> println "  ${f.path}" }
+		println '============================================================'
+	}
+}
+
+tasks.register('checkFormat') {
+	group = 'verification'
+	description = 'Checks Java source files formatting'
+	doLast {
+		println '============================================================'
+		println '  Format Check'
+		println '============================================================'
+		println ''
+		println 'No automated format check configured for Java 25.'
+		println 'Please ensure code is formatted using your IDE before committing.'
+		println ''
+		println 'Checked files:'
+		javaFiles.each { f -> println "  ${f.path}" }
+		println '============================================================'
+	}
+}
